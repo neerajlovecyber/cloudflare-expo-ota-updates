@@ -6,7 +6,7 @@
     {
       "binding": "DB",
       "database_name": "expo-ota-updates",
-      "database_id": "YOUR_DATABASE_ID",
+      "database_id": "746bf219-1e37-45cf-92fd-c361be2855de",
     },
   ],
   // KV cache for manifest responses (optional, improves performance)
@@ -30,7 +30,7 @@
   //   }
   // ],
   "vars": {
-    "BUCKET_URL": "",
+    "BUCKET_URL": "https://pub-4ac73f0a57aa4bda8f8fabef78e5dd6a.r2.dev",
     "MAX_UPDATES_TO_KEEP": "",
     "ALLOWED_UPLOAD_IPS": "",
   },

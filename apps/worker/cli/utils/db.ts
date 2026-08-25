@@ -25,10 +25,8 @@ interface IQueryResult<T> {
 
 export async function queryDatabase<T>(sql: string): Promise<T[]> {
   try {
-    const command = `npx wrangler d1 execute expo-ota-updates --remote --command="${sql.replace(
-      /"/g,
-      '\\"',
-    )}"`;
+    const normalizedSql = sql.replace(/\s+/g, " ").trim().replace(/"/g, '\\"');
+    const command = `bunx wrangler d1 execute expo-ota-updates --remote --command="${normalizedSql}"`;
     const output = execSync(command, { encoding: "utf-8" });
 
     const jsonMatch = output.match(/\[[\s\S]*\]/);
