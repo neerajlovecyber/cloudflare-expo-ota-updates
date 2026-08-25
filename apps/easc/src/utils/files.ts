@@ -196,7 +196,25 @@ function _parseAppConfig(
   loader: (filePath: string) => unknown,
 ): IAppJson {
   try {
-    const result = loader(filePath);
+    let result = loader(filePath);
+    if (typeof result === "function") {
+      let baseConfig: Record<string, unknown> = {};
+      const appJsonPath = path.join(path.dirname(filePath), "app.json");
+      if (fs.existsSync(appJsonPath)) {
+        try {
+          const appJson = JSON.parse(fs.readFileSync(appJsonPath, "utf-8"));
+          baseConfig = (appJson?.expo as Record<string, unknown>) || {};
+        } catch {
+          // ignore
+        }
+      }
+      result = result({ config: baseConfig });
+    }
+
+    if (result && typeof result === "object" && !("expo" in result)) {
+      result = { expo: result };
+    }
+
     if (!_isAppJson(result)) {
       throw new Error(`${label} must contain an object with an "expo" key`);
     }
