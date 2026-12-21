@@ -21,3 +21,8 @@ bun run --filter worker dev
 ```
 
 The worker will be available at `http://localhost:8787`
+
+## Deploy to Cloudflare
+
+Run `bun run deploy` from the repository root to build the Worker with Vite and deploy it with Wrangler.
+For a Cloudflare Git build, set the root directory to `apps/worker` and use `bun run deploy` as the deploy command.
